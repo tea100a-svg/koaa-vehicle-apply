@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#991b1b">
+<title>임원용 취합 · 4쪽 양식 출력 — 자동차 구조변경 신청서(회원용)</title>
+<style>
+  :root {
+    --red: #991b1b;
+    --red-dark: #7f1d1d;
+    --red-bright: #b91c1c;
+    --red-soft: #fef2f2;
+    --red-line: #fecaca;
+    --ink: #1f2937;
+    --ink-soft: #374151;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --line-strong: #cbd5e1;
+    --bg: #f5f4f2;
+    --card: #ffffff;
+    --amber-bg: #fffbeb;
+    --amber-line: #fcd34d;
+    --amber-ink: #78350f;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+    font-size: 15.5px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+
+  /* hero */
+  .hero { background: linear-gradient(160deg, #7f1d1d 0%, #991b1b 55%, #b91c1c 100%); color: #fff; padding: 14px 0 16px; border-bottom: 4px solid #6b1414; }
+  .hero-inner { display: flex; align-items: center; gap: 12px; }
+  .hero-logo { width: 56px; height: 56px; border-radius: 50%; background: #fff; padding: 2px; flex: 0 0 auto; object-fit: contain; }
+  .hero-org { margin: 0; font-size: 13px; font-weight: 600; opacity: .92; }
+  .hero h1 { margin: 2px 0 0; font-size: 21px; font-weight: 800; line-height: 1.25; }
+  .hero h1 small { font-size: 14px; font-weight: 700; opacity: .9; margin-left: 6px; }
+
+  main { padding: 16px 0 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+
+  /* auth */
+  .auth-card { max-width: 440px; margin: 30px auto 0; padding: 24px 20px; }
+  .auth-card h2 { margin: 0 0 6px; font-size: 21px; font-weight: 800; color: var(--red-dark); }
+  .auth-card p.desc { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+  .pin-form input[type="password"] {
+    width: 100%; font: inherit; font-size: 22px; letter-spacing: .25em; text-align: center;
+    border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 12px; min-height: 56px; outline: none;
+  }
+  .pin-form input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(153,27,27,.13); }
+  .keep { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 14.5px; color: var(--ink-soft); }
+  .keep input { width: 20px; height: 20px; accent-color: var(--red); }
+  .pin-btn { width: 100%; margin-top: 14px; font: inherit; font-size: 18px; font-weight: 800; color: #fff; background: linear-gradient(180deg,#b91c1c,#991b1b); border: 0; border-radius: 12px; padding: 14px; cursor: pointer; }
+  .pin-btn:disabled { opacity: .65; }
+  .pin-err { min-height: 22px; margin: 10px 0 0; font-size: 14.5px; font-weight: 700; color: #b91c1c; }
+  .pin-err.info { color: var(--ink-soft); font-weight: 600; }
+  .back-link { display: block; text-align: center; margin: 18px 0 0; font-size: 13.5px; color: var(--muted); }
+
+  /* toolbar */
+  .toolbar { display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; border: 1.5px solid var(--line-strong);
+    background: #fff; color: var(--ink-soft); border-radius: 999px; padding: 8px 14px; white-space: nowrap;
+  }
+  .chip .cnt { font-weight: 800; margin-left: 4px; opacity: .75; }
+  .chip.active { background: var(--red); border-color: var(--red); color: #fff; }
+  .chip.c-fix.active { background: #b45309; border-color: #b45309; }
+  .chip.c-done.active { background: #15803d; border-color: #15803d; }
+  .chip.c-reject.active { background: #4b5563; border-color: #4b5563; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .tools input[type="search"] {
+    flex: 1 1 220px; min-width: 180px; font: inherit; font-size: 15.5px; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: 10px; outline: none; min-height: 44px;
+  }
+  .tools input[type="search"]:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(153,27,27,.12); }
+  .btn {
+    font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; border-radius: 10px; padding: 10px 13px; min-height: 44px;
+    border: 1.5px solid var(--line-strong); background: #fff; color: var(--ink); white-space: nowrap;
+  }
+  .btn:hover { background: #fafafa; }
+  .btn.primary { background: linear-gradient(180deg,#b91c1c,#991b1b); border-color: #991b1b; color: #fff; }
+  .btn.primary[disabled] { opacity: .45; cursor: default; }
+  .btn.small { padding: 6px 10px; min-height: 36px; font-size: 13.5px; border-radius: 8px; }
+  .btn.danger { color: #b91c1c; border-color: var(--red-line); background: var(--red-soft); }
+  .rh-meta { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
+
+  /* table */
+  .table-wrap { padding: 0; overflow-x: auto; }
+  table.apps { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.apps th, table.apps td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+  table.apps th { background: #faf7f7; color: var(--red-dark); font-size: 13px; font-weight: 800; white-space: nowrap; position: sticky; top: 0; z-index: 2; }
+  table.apps tr:last-child td { border-bottom: 0; }
+  table.apps td.center, table.apps th.center { text-align: center; }
+  .col-chk { width: 34px; }
+  .col-no { width: 34px; color: var(--muted); font-weight: 700; }
+  .co-name { font-weight: 800; font-size: 15px; color: var(--ink); }
+  .co-owner { font-size: 13.5px; color: var(--ink-soft); }
+  .line-sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .thumbs { display: flex; gap: 3px; flex-wrap: nowrap; }
+  .thumb {
+    width: 46px; height: 36px; border-radius: 6px; border: 1px solid var(--line-strong); overflow: hidden; padding: 0; background: #f8fafc;
+    cursor: zoom-in; display: block; flex: 0 0 auto;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb.empty { display: flex; align-items: center; justify-content: center; color: #9ca3af; font-size: 11px; cursor: default; }
+  .thumb-cap { font-size: 9.5px; line-height: 1.2; color: var(--muted); text-align: center; margin-top: 2px; white-space: nowrap; }
+  .thumb-cell { flex: 0 0 46px; width: 46px; }
+  select.status-sel {
+    font: inherit; font-size: 13.5px; font-weight: 800; border-radius: 8px; padding: 6px 8px; min-height: 36px;
+    border: 1.5px solid var(--line-strong); background: #fff; color: var(--ink); cursor: pointer; width: 100%;
+  }
+  select.status-sel.st-wait { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+  select.status-sel.st-fix { background: var(--amber-bg); border-color: var(--amber-line); color: var(--amber-ink); }
+  select.status-sel.st-done { background: #f0fdf4; border-color: #86efac; color: #166534; }
+  select.status-sel.st-reject { background: #f3f4f6; border-color: #9ca3af; color: #374151; }
+  .memo-line { margin-top: 6px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; }
+  .memo-line .memo-txt { color: #92400e; }
+  .row-actions { display: flex; flex-direction: column; gap: 6px; min-width: 104px; }
+  .status-badge { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 9px; }
+
+  /* mobile cards */
+  .cards { display: none; }
+  .app-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+  .app-card-head { display: flex; align-items: flex-start; gap: 10px; }
+  .app-card-head input[type="checkbox"] { width: 24px; height: 24px; flex: 0 0 auto; margin-top: 2px; accent-color: var(--red); }
+  .app-card-title { flex: 1 1 auto; min-width: 0; }
+  .app-card-title .co-name { font-size: 17px; }
+  .app-card-rows { margin: 10px 0 0; display: grid; grid-template-columns: 78px 1fr; gap: 5px 8px; font-size: 14px; }
+  .app-card-rows dt { color: var(--muted); font-weight: 700; }
+  .app-card-rows dd { margin: 0; font-weight: 600; }
+  .app-card-rows dd a { color: var(--red-dark); text-decoration: none; font-weight: 800; }
+  .app-card .thumbs { margin-top: 10px; gap: 4px; }
+  .app-card .thumb { width: 58px; height: 46px; }
+  .app-card .thumb-cell { flex: 0 0 58px; width: 58px; }
+  .app-card .thumb-cap { font-size: 10px; }
+  .app-card-controls { margin-top: 12px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+  .app-card-controls select.status-sel { font-size: 15px; min-height: 44px; }
+  .app-card-actions { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .app-card-actions .btn { flex: 1 1 110px; }
+
+  .empty { text-align: center; padding: 40px 16px; color: var(--muted); font-size: 15px; background: #fff; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+
+  @media (max-width: 959px) {
+    .table-wrap { display: none; }
+    .cards { display: block; }
+  }
+
+  /* toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); max-width: min(92vw, 560px);
+    background: #111827; color: #fff; font-size: 14.5px; font-weight: 700; padding: 12px 16px; border-radius: 12px;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 200; text-align: center;
+  }
+  .toast.show { opacity: .96; transform: translate(-50%, 0); }
+
+  /* photo modal */
+  .modal { position: fixed; inset: 0; background: rgba(10,10,10,.88); z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal[hidden] { display: none; }
+  .modal-inner { max-width: min(94vw, 1000px); max-height: 94vh; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .modal-inner img { max-width: 100%; max-height: 82vh; border-radius: 8px; background: #fff; object-fit: contain; }
+  .modal-cap { color: #fff; font-size: 14px; font-weight: 700; text-align: center; }
+  .modal-close { position: absolute; top: 12px; right: 16px; color: #fff; font-size: 30px; font-weight: 700; cursor: pointer; line-height: 1; padding: 8px; background: transparent; border: 0; }
+
+  /* ═══════════ PRINT : 4-page official form ═══════════ */
+  #printRoot { display: none; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; height: auto !important; }
+    body > *:not(#printRoot) { display: none !important; }
+    #printRoot { display: block !important; }
+    #printRoot:empty::before { content: "관리 화면에서 [4쪽 양식 출력] 버튼을 눌러 주세요."; font-size: 12pt; }
+    #printRoot .pg { page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; }
+    #printRoot .pg:last-child { page-break-after: auto; break-after: auto; }
+    #printRoot img { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+
+  #printRoot .pg {
+    position: relative; width: 190mm; height: 277mm; box-sizing: border-box;
+    padding: 0 0 13mm; background: #fff; color: #000; overflow: hidden;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+    font-size: 10.5pt; line-height: 1.35; word-break: keep-all;
+  }
+  #printRoot .pg-foot { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 11pt; }
+  #printRoot .pg-h { margin: 4.2mm 0 1.8mm; font-size: 10.5pt; font-weight: 800; letter-spacing: -.03em; }
+  #printRoot .pg-h.center { text-align: center; }
+  #printRoot .pg-h .u { text-decoration: underline; text-underline-offset: 2px; }
+
+  /* page 1 */
+  #printRoot .p1-title {
+    margin: 1mm 0 1.6mm; text-align: center; font-size: 17pt; font-weight: 800; letter-spacing: -.02em;
+    border-bottom: 1.6pt solid #000; padding-bottom: 1.4mm; display: inline-block; width: 100%;
+  }
+  #printRoot table.p1-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  #printRoot table.p1-table th, #printRoot table.p1-table td {
+    border: 0.9pt solid #000; padding: 2.1mm 1.6mm; font-size: 10.5pt; vertical-align: middle; word-break: keep-all;
+  }
+  #printRoot table.p1-table th { font-weight: 700; text-align: center; background: #fff; letter-spacing: 0; white-space: nowrap; }
+  #printRoot .p1-branch .p1-fill { font-weight: 800; }
+  #printRoot .p1-sign { text-align: center; padding: 2.6mm 2mm; line-height: 1.9; }
+  #printRoot .p1-sign .sign-row { font-size: 11pt; }
+
+  #printRoot table.p1-photos { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  #printRoot table.p1-photos td { border: 0.9pt solid #000; padding: 0; }
+  #printRoot table.p1-photos td.imgcell { height: 78mm; vertical-align: middle; text-align: center; }
+  #printRoot table.p1-photos td.imgcell img { max-width: 100%; max-height: 76mm; width: auto; height: auto; object-fit: contain; display: inline-block; vertical-align: middle; }
+  #printRoot table.p1-photos td.cap { height: 6.4mm; text-align: center; font-size: 9.5pt; font-weight: 600; padding: 1mm 0; }
+
+  #printRoot table.p1-dims { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  #printRoot table.p1-dims td { border: 0.9pt solid #000; padding: 0; vertical-align: middle; }
+  #printRoot table.p1-dims td.diag { width: 92mm; text-align: center; padding: 1.3mm; }
+  #printRoot table.p1-dims td.diag img { max-width: 100%; max-height: 68mm; object-fit: contain; display: block; margin: 0 auto; }
+  #printRoot table.p1-dims td.dl { width: 30mm; text-align: center; font-size: 10pt; font-weight: 800; line-height: 1.35; padding: 1.5mm 1mm; }
+  #printRoot table.p1-dims td.dv { text-align: center; font-size: 11.5pt; font-weight: 800; letter-spacing: .01em; padding: 1.5mm 1mm; }
+  #printRoot table.p1-dims tr { height: 24mm; }
+
+  /* page 2 */
+  #printRoot .p2-box { border: 0.9pt solid #000; height: 246mm; display: flex; flex-direction: column; }
+  #printRoot .p2-head { border-bottom: 0.9pt solid #000; padding: 1.8mm 2.4mm 1.6mm; }
+  #printRoot .p2-weight { font-size: 11.5pt; font-weight: 800; }
+  #printRoot .p2-weight .val { font-weight: 800; margin-left: 2mm; }
+  #printRoot .p2-note { font-size: 10pt; font-weight: 500; margin-top: 1.2mm; }
+  #printRoot .p2-body { flex: 1 1 auto; min-height: 0; padding: 2mm; display: flex; align-items: center; justify-content: center; }
+  #printRoot .p2-body img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+
+  /* page 3, 4 */
+  #printRoot .p34-box { border: 0.9pt solid #000; height: 247mm; padding: 2mm; display: flex; align-items: center; justify-content: center; }
+  #printRoot .p34-box img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <img class="hero-logo" src="./assets/koaa-logo.png" alt="한국옥외광고협회 충남 로고">
+    <div>
+      <p class="hero-org">(사)충청남도옥외광고협회 서산시지부</p>
+      <h1>자동차 구조변경 신청서 <small>임원용 취합 · 4쪽 양식 출력</small></h1>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ═══════ PIN ═══════ -->
+  <section id="authView" class="card auth-card">
+    <h2>임원용 접수 현황</h2>
+    <p class="desc">서산시지부 임원 PIN을 입력해 주세요. PIN은 페이지에 저장되어 있지 않습니다.</p>
+    <form id="pinForm" class="pin-form" novalidate>
+      <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="PIN 입력" aria-label="임원 PIN">
+      <label class="keep"><input type="checkbox" id="keepChk"> 이 브라우저에서 로그인 유지</label>
+      <button type="submit" id="pinBtn" class="pin-btn">확인</button>
+      <p id="pinErr" class="pin-err" role="alert"></p>
+    </form>
+    <a class="back-link" href="./index.html">← 회원용 신청서로 돌아가기</a>
+  </section>
+
+  <!-- ═══════ ADMIN ═══════ -->
+  <section id="adminView" hidden>
+    <div class="card toolbar">
+      <div class="chips" id="summaryChips" role="group" aria-label="상태별 보기"></div>
+      <div class="tools">
+        <input type="search" id="searchInput" placeholder="업체명 · 대표자 · 전화 · 사업자번호 · 주소 검색" aria-label="검색">
+        <button type="button" class="btn" id="btnRefresh">🔄 새로고침</button>
+        <button type="button" class="btn primary" id="btnPrintSelected" disabled>🖨️ 선택 건 4쪽 양식 인쇄</button>
+        <button type="button" class="btn primary" id="btnPrintAll">🖨️ 전체 4쪽 양식 일괄 인쇄</button>
+        <button type="button" class="btn" id="btnCopy">📋 카톡 요약 복사</button>
+        <button type="button" class="btn" id="btnLogout">로그아웃</button>
+      </div>
+      <p class="rh-meta" id="rhMeta"></p>
+    </div>
+
+    <div class="card table-wrap" id="tableWrap">
+      <table class="apps" id="appsTable">
+        <thead>
+          <tr>
+            <th class="center col-chk"><input type="checkbox" id="chkAll" aria-label="현재 목록 전체 선택"></th>
+            <th class="center col-no">No.</th>
+            <th>업체명 · 대표자</th>
+            <th>연락처 · 사업자등록번호</th>
+            <th>첨부 (5)</th>
+            <th>치수 · 중량</th>
+            <th>접수일시 (KST)</th>
+            <th>상태 · 메모</th>
+            <th>관리</th>
+          </tr>
+        </thead>
+        <tbody id="appsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="emptyMsg" hidden>조건에 맞는 접수 건이 없습니다.</p>
+  </section>
+</main>
+
+<!-- photo zoom modal -->
+<div class="modal" id="photoModal" hidden>
+  <button type="button" class="modal-close" id="modalClose" aria-label="닫기">×</button>
+  <div class="modal-inner">
+    <img id="modalImg" alt="첨부 사진 크게 보기">
+    <div class="modal-cap" id="modalCap"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- 4-page official print root (filled on demand) -->
+<div id="printRoot"></div>
+
+<script>
+  (function () {
+    'use strict';
+
+    // ── Supabase 설정 (Publishable key만 사용) ──────────────────────────
+    var SUPABASE_URL = 'https://iuivgzllnahusaihendz.supabase.co';
+    var SUPABASE_KEY = 'sb_publishable_oR7XkdNu30Oxgof1EwoR1w_uwCL2ENy';
+    var RPC_URL = SUPABASE_URL + '/rest/v1/rpc/';
+    var BUCKET = 'vehicle-tuning-files';
+    var PIN_KEY = 'koaa_vehicle_admin_pin';
+
+    var STATUSES = ['접수대기', '보완요청', '취합완료', '반려'];
+    var STATUS_CLASS = { '접수대기': 'st-wait', '보완요청': 'st-fix', '취합완료': 'st-done', '반려': 'st-reject' };
+    var CHIP_CLASS = { '접수대기': '', '보완요청': 'c-fix', '취합완료': 'c-done', '반려': 'c-reject' };
+
+    var PHOTO_FIELDS = [
+      { url: 'rear_photo_url', label: '후면 사진', short: '후면' },
+      { url: 'side_photo_url', label: '측면 사진', short: '측면' },
+      { url: 'weight_cert_url', label: '계근표·검사지', short: '계근표' },
+      { url: 'car_reg_url', label: '자동차등록증', short: '차량등록' },
+      { url: 'biz_reg_url', label: '사업자등록증', short: '사업자' }
+    ];
+
+    var state = { pin: '', items: [], loadedAt: null, busy: false, filter: '전체', search: '', selected: {} };
+
+    function $(id) { return document.getElementById(id); }
+
+    var authView = $('authView');
+    var adminView = $('adminView');
+    var pinForm = $('pinForm');
+    var pinInput = $('pinInput');
+    var pinErr = $('pinErr');
+    var pinBtn = $('pinBtn');
+    var keepChk = $('keepChk');
+    var summaryChips = $('summaryChips');
+    var appsBody = $('appsBody');
+    var cardsEl = $('cards');
+    var rhMeta = $('rhMeta');
+    var toastEl = $('toast');
+    var modal = $('photoModal');
+    var modalImg = $('modalImg');
+    var modalCap = $('modalCap');
+    var printRoot = $('printRoot');
+    var chkAll = $('chkAll');
+    var searchInput = $('searchInput');
+    var emptyMsg = $('emptyMsg');
+    var tableWrap = $('tableWrap');
+    var btnPrintSelected = $('btnPrintSelected');
+
+    // ── 작은 도우미 ──────────────────────────────────────────────────────
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function textOf(v) { return v == null ? '' : String(v).trim(); }
+    function statusOf(it) { return textOf(it.status) || '접수대기'; }
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
+    }
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined && text !== null) e.textContent = text;
+      return e;
+    }
+    function kst(iso) {
+      if (!iso) return null;
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return null;
+      var k = new Date(d.getTime() + 9 * 3600 * 1000);
+      return {
+        date: k.getUTCFullYear() + '-' + pad(k.getUTCMonth() + 1) + '-' + pad(k.getUTCDate()),
+        time: pad(k.getUTCHours()) + ':' + pad(k.getUTCMinutes())
+      };
+    }
+    function kstParts(iso) {
+      if (!iso) return null;
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return null;
+      var k = new Date(d.getTime() + 9 * 3600 * 1000);
+      return { y: k.getUTCFullYear(), m: k.getUTCMonth() + 1, d: k.getUTCDate(), hh: pad(k.getUTCHours()), mm: pad(k.getUTCMinutes()) };
+    }
+    function dateKstLabel(d) {
+      if (!d) d = new Date();
+      var k = new Date(d.getTime() + 9 * 3600 * 1000);
+      var days = ['일', '월', '화', '수', '목', '금', '토'];
+      return k.getUTCFullYear() + '. ' + pad(k.getUTCMonth() + 1) + '. ' + pad(k.getUTCDate()) + '. (' + days[k.getUTCDay()] + ')';
+    }
+    function hhmm(d) {
+      if (!d) return '-';
+      var k = new Date(d.getTime() + 9 * 3600 * 1000);
+      return pad(k.getUTCHours()) + ':' + pad(k.getUTCMinutes());
+    }
+    function josaRo(word) {
+      var s = String(word || '');
+      if (!s) return '로';
+      var c = s.charCodeAt(s.length - 1);
+      if (c < 0xAC00 || c > 0xD7A3) return '로';
+      return ((c - 0xAC00) % 28) ? '으로' : '로';
+    }
+    function countByStatus(items) {
+      var c = {};
+      items.forEach(function (it) { var s = statusOf(it); c[s] = (c[s] || 0) + 1; });
+      return c;
+    }
+    function countsLine() {
+      var counts = countByStatus(state.items);
+      var parts = ['총 ' + state.items.length + '건'];
+      STATUSES.forEach(function (s) { if (counts[s]) parts.push(s + ' ' + counts[s] + '건'); });
+      return parts.join(' · ');
+    }
+    function dimsText(it) {
+      var f = (textOf(it.front_rack_w) || '-') + ' × ' + (textOf(it.front_rack_h) || '-');
+      var r = (textOf(it.rear_rack_w) || '-') + ' × ' + (textOf(it.rear_rack_h) || '-');
+      var b = (textOf(it.box_len) || '-') + ' × ' + (textOf(it.box_w) || '-') + ' × ' + (textOf(it.box_h) || '-');
+      return { front: f, rear: r, box: b };
+    }
+    function isSelected(id) { return !!state.selected[id]; }
+    function selectedItems() { return state.items.filter(function (it) { return isSelected(it.id); }); }
+
+    // ── Supabase RPC ─────────────────────────────────────────────────────
+    function rpc(name, body) {
+      return fetch(RPC_URL + name, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        return res.text().then(function (t) {
+          var data = null;
+          if (t) { try { data = JSON.parse(t); } catch (e) { data = null; } }
+          if (!res.ok) {
+            var e = new Error((data && data.message) || ('HTTP ' + res.status));
+            e.status = res.status;
+            throw e;
+          }
+          return data;
+        });
+      });
+    }
+    function isUnauthorized(err) {
+      if (!err) return false;
+      if (err.status === 401) return true;
+      return err.status === 400 && /unauthorized/i.test(err.message || '');
+    }
+
+    // ── 로그인 유지 ──────────────────────────────────────────────────────
+    function storePin(pin, persist) {
+      try {
+        sessionStorage.setItem(PIN_KEY, pin);
+        if (persist) localStorage.setItem(PIN_KEY, pin);
+        else localStorage.removeItem(PIN_KEY);
+      } catch (e) {}
+    }
+    function readStoredPin() {
+      try { return localStorage.getItem(PIN_KEY) || sessionStorage.getItem(PIN_KEY) || ''; }
+      catch (e) { return ''; }
+    }
+    function clearStoredPin() {
+      try { localStorage.removeItem(PIN_KEY); sessionStorage.removeItem(PIN_KEY); } catch (e) {}
+    }
+
+    // ── 토스트 ───────────────────────────────────────────────────────────
+    var toastTimer = null;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+    }
+
+    // ── PIN 화면 ─────────────────────────────────────────────────────────
+    function setPinMsg(text, isErr) {
+      pinErr.textContent = text || '';
+      pinErr.classList.toggle('info', !isErr);
+    }
+    function showAuth(message, isErr) {
+      adminView.hidden = true;
+      authView.hidden = false;
+      closePhoto();
+      state.pin = '';
+      state.items = [];
+      state.selected = {};
+      pinInput.value = '';
+      pinBtn.disabled = false;
+      pinBtn.textContent = '확인';
+      setPinMsg(message || '', !!isErr);
+      try { pinInput.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function enterAdmin() {
+      authView.hidden = true;
+      adminView.hidden = false;
+      pinInput.value = '';
+    }
+
+    function loadList(showBusy) {
+      if (showBusy && btnRefresh) btnRefresh.disabled = true;
+      return rpc('get_vehicle_tuning_applications', { pin: state.pin })
+        .then(function (rows) {
+          state.items = Array.isArray(rows) ? rows : [];
+          state.loadedAt = new Date();
+          // 선택 상태 정리
+          var alive = {};
+          state.items.forEach(function (it) { if (state.selected[it.id]) alive[it.id] = true; });
+          state.selected = alive;
+          render();
+          return true;
+        })
+        .catch(function (err) {
+          if (isUnauthorized(err)) {
+            clearStoredPin();
+            showAuth('PIN이 올바르지 않습니다. 다시 확인해 주세요.', true);
+            return false;
+          }
+          toast('목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+          return false;
+        })
+        .then(function (ok) {
+          if (btnRefresh) btnRefresh.disabled = false;
+          return ok;
+        });
+    }
+
+    function handleAuthErr(err) {
+      if (isUnauthorized(err)) {
+        clearStoredPin();
+        showAuth('PIN 인증이 만료되었습니다. PIN을 다시 입력해 주세요.', true);
+        return true;
+      }
+      return false;
+    }
+
+    pinForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var pin = pinInput.value.trim();
+      if (!pin) { setPinMsg('PIN을 입력해 주세요.', true); pinInput.focus(); return; }
+      pinBtn.disabled = true;
+      pinBtn.textContent = '확인 중...';
+      setPinMsg('', false);
+      state.pin = pin;
+      rpc('get_vehicle_tuning_applications', { pin: pin })
+        .then(function (rows) {
+          state.items = Array.isArray(rows) ? rows : [];
+          state.loadedAt = new Date();
+          state.filter = '전체';
+          state.search = '';
+          state.selected = {};
+          searchInput.value = '';
+          storePin(pin, keepChk.checked);
+          pinBtn.disabled = false;
+          pinBtn.textContent = '확인';
+          enterAdmin();
+          render();
+        })
+        .catch(function (err) {
+          pinBtn.disabled = false;
+          pinBtn.textContent = '확인';
+          state.pin = '';
+          if (isUnauthorized(err)) setPinMsg('PIN이 올바르지 않습니다. 다시 확인해 주세요.', true);
+          else setPinMsg('연결에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.', true);
+          pinInput.select();
+        });
+    });
+
+    // ── 필터 / 검색 ──────────────────────────────────────────────────────
+    function filterItems() {
+      var q = state.search.trim().toLowerCase();
+      return state.items.filter(function (it) {
+        if (state.filter !== '전체' && statusOf(it) !== state.filter) return false;
+        if (!q) return true;
+        var hay = [it.company_name, it.owner_name, it.phone, it.biz_no, it.address, it.email, it.memo, it.branch].map(textOf).join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+    }
+
+    // ── 렌더 ─────────────────────────────────────────────────────────────
+    function renderSummary() {
+      summaryChips.innerHTML = '';
+      var counts = countByStatus(state.items);
+      var list = ['전체'].concat(STATUSES);
+      list.forEach(function (s) {
+        var n = s === '전체' ? state.items.length : (counts[s] || 0);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (CHIP_CLASS[s] ? ' ' + CHIP_CLASS[s] : '') + (state.filter === s ? ' active' : '');
+        b.setAttribute('data-filter', s);
+        b.appendChild(document.createTextNode(s));
+        var c = document.createElement('span');
+        c.className = 'cnt';
+        c.textContent = String(n);
+        b.appendChild(c);
+        b.addEventListener('click', function () { state.filter = s; render(); });
+        summaryChips.appendChild(b);
+      });
+      $('btnPrintAll').textContent = '🖨️ 전체 4쪽 양식 일괄 인쇄 (' + state.items.length + ')';
+      $('btnPrintAll').disabled = state.items.length === 0;
+      var selN = selectedItems().length;
+      btnPrintSelected.textContent = '🖨️ 선택 건 4쪽 양식 인쇄 (' + selN + ')';
+      btnPrintSelected.disabled = selN === 0;
+    }
+
+    function makeThumbs(it, big) {
+      var box = el('div', 'thumbs');
+      PHOTO_FIELDS.forEach(function (pf) {
+        var url = textOf(it[pf.url]);
+        var cell = el('div', 'thumb-cell');
+        if (url) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'thumb';
+          b.title = pf.label + ' 크게 보기';
+          var im = document.createElement('img');
+          im.src = url; im.alt = pf.label; im.loading = 'lazy';
+          b.appendChild(im);
+          b.addEventListener('click', function (e) { e.stopPropagation(); openPhoto(url, (textOf(it.company_name) || '신청') + ' · ' + pf.label); });
+          cell.appendChild(b);
+        } else {
+          cell.appendChild(el('div', 'thumb empty', '–'));
+        }
+        cell.appendChild(el('div', 'thumb-cap', pf.short || pf.label));
+        box.appendChild(cell);
+      });
+      return box;
+    }
+
+    function statusSelect(it) {
+      var sel = document.createElement('select');
+      sel.className = 'status-sel ' + (STATUS_CLASS[statusOf(it)] || 'st-wait');
+      sel.setAttribute('aria-label', '상태 변경');
+      STATUSES.forEach(function (s) {
+        var o = document.createElement('option');
+        o.value = s; o.textContent = s;
+        if (s === statusOf(it)) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () { onStatusChange(it, sel.value); });
+      return sel;
+    }
+
+    function memoLine(it) {
+      var wrap = el('div', 'memo-line');
+      var tx = textOf(it.memo);
+      var span = el('span', tx ? 'memo-txt' : '', tx ? ('메모: ' + tx.replace(/\s+/g, ' ')) : '메모 없음');
+      wrap.appendChild(span);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn small';
+      btn.style.marginLeft = '6px';
+      btn.textContent = '✏️ 메모';
+      btn.addEventListener('click', function (e) { e.stopPropagation(); onEditMemo(it); });
+      wrap.appendChild(btn);
+      return wrap;
+    }
+
+    function renderTable() {
+      var items = filterItems();
+      appsBody.innerHTML = '';
+      items.forEach(function (it, idx) {
+        var k = kst(it.created_at);
+        var d = dimsText(it);
+        var tr = document.createElement('tr');
+
+        var tdChk = el('td', 'center');
+        var chk = document.createElement('input');
+        chk.type = 'checkbox'; chk.checked = isSelected(it.id);
+        chk.setAttribute('aria-label', '선택: ' + textOf(it.company_name));
+        chk.style.width = '20px'; chk.style.height = '20px'; chk.style.accentColor = '#991b1b';
+        chk.addEventListener('change', function () {
+          if (chk.checked) state.selected[it.id] = true; else delete state.selected[it.id];
+          renderSummary();
+          syncChkAll();
+          // 모바일 카드 쪽 체크박스도 동기화
+          var other = document.querySelector('.app-card input[data-id="' + it.id + '"]');
+          if (other) other.checked = chk.checked;
+        });
+        tdChk.appendChild(chk);
+        tr.appendChild(tdChk);
+
+        tr.appendChild(el('td', 'col-no center', String(idx + 1)));
+
+        var tdName = el('td');
+        tdName.appendChild(el('div', 'co-name', textOf(it.company_name) || '(업체명 없음)'));
+        tdName.appendChild(el('div', 'co-owner', '대표자 ' + (textOf(it.owner_name) || '-')));
+        if (textOf(it.address)) tdName.appendChild(el('div', 'line-sub', textOf(it.address)));
+        tr.appendChild(tdName);
+
+        var tdContact = el('td');
+        tdContact.appendChild(el('div', '', textOf(it.phone) || '-'));
+        tdContact.appendChild(el('div', 'line-sub', '사업자 ' + (textOf(it.biz_no) || '-')));
+        if (textOf(it.email)) tdContact.appendChild(el('div', 'line-sub', textOf(it.email)));
+        tr.appendChild(tdContact);
+
+        var tdThumbs = el('td');
+        tdThumbs.appendChild(makeThumbs(it));
+        tr.appendChild(tdThumbs);
+
+        var tdDims = el('td');
+        tdDims.appendChild(el('div', 'line-sub', '앞 보조틀 ' + d.front));
+        tdDims.appendChild(el('div', 'line-sub', '뒤 보조틀 ' + d.rear));
+        tdDims.appendChild(el('div', 'line-sub', '수납함 ' + d.box));
+        var wDiv = el('div', 'line-sub');
+        var wb = document.createElement('b');
+        wb.textContent = '중량';
+        wDiv.appendChild(wb);
+        wDiv.appendChild(document.createTextNode(' ' + (textOf(it.vehicle_weight) || '-') + ' kg'));
+        tdDims.appendChild(wDiv);
+        tdDims.appendChild(el('div', 'line-sub', '지부 ' + (textOf(it.branch) || '-')));
+        tr.appendChild(tdDims);
+
+        var tdDate = el('td');
+        tdDate.appendChild(el('div', '', k ? k.date : '-'));
+        tdDate.appendChild(el('div', 'line-sub', k ? k.time : ''));
+        tr.appendChild(tdDate);
+
+        var tdStatus = el('td');
+        tdStatus.appendChild(statusSelect(it));
+        tdStatus.appendChild(memoLine(it));
+        tr.appendChild(tdStatus);
+
+        var tdAct = el('td');
+        var act = el('div', 'row-actions');
+        var pb = document.createElement('button');
+        pb.type = 'button'; pb.className = 'btn small primary'; pb.textContent = '🖨️ 4쪽 양식 출력';
+        pb.addEventListener('click', function () { printItems([it]); });
+        var db = document.createElement('button');
+        db.type = 'button'; db.className = 'btn small danger'; db.textContent = '🗑 삭제';
+        db.addEventListener('click', function () { onDelete(it); });
+        act.appendChild(pb); act.appendChild(db);
+        tdAct.appendChild(act);
+        tr.appendChild(tdAct);
+
+        appsBody.appendChild(tr);
+      });
+      emptyMsg.hidden = items.length > 0;
+      if (items.length === 0) { tableWrap.style.display = 'none'; } else { tableWrap.style.display = ''; }
+      syncChkAll();
+    }
+
+    function renderCards() {
+      var items = filterItems();
+      cardsEl.innerHTML = '';
+      items.forEach(function (it) {
+        var k = kst(it.created_at);
+        var d = dimsText(it);
+        var card = el('article', 'app-card');
+
+        var head = el('div', 'app-card-head');
+        var chk = document.createElement('input');
+        chk.type = 'checkbox'; chk.checked = isSelected(it.id); chk.setAttribute('data-id', it.id);
+        chk.setAttribute('aria-label', '선택: ' + textOf(it.company_name));
+        chk.addEventListener('change', function () {
+          if (chk.checked) state.selected[it.id] = true; else delete state.selected[it.id];
+          renderSummary();
+          var other = document.querySelector('#appsBody input[type=checkbox]');
+          renderTableCheckboxSync(it.id, chk.checked);
+        });
+        head.appendChild(chk);
+        var title = el('div', 'app-card-title');
+        title.appendChild(el('div', 'co-name', textOf(it.company_name) || '(업체명 없음)'));
+        title.appendChild(el('div', 'co-owner', '대표자 ' + (textOf(it.owner_name) || '-')));
+        head.appendChild(title);
+        card.appendChild(head);
+
+        var dl = el('dl', 'app-card-rows');
+        function row(dt, ddNode) {
+          dl.appendChild(el('dt', '', dt));
+          var dd = el('dd');
+          if (ddNode instanceof Node) dd.appendChild(ddNode); else dd.textContent = ddNode;
+          dl.appendChild(dd);
+        }
+        var tel = document.createElement('a');
+        tel.href = 'tel:' + textOf(it.phone).replace(/[^\d+]/g, '');
+        tel.textContent = textOf(it.phone) || '-';
+        row('전화번호', tel);
+        row('사업자번호', textOf(it.biz_no) || '-');
+        row('주소', textOf(it.address) || '-');
+        row('이메일', textOf(it.email) || '-');
+        row('앞 보조틀', d.front);
+        row('뒤 보조틀', d.rear);
+        row('수납함', d.box);
+        row('차량 중량', (textOf(it.vehicle_weight) || '-') + ' kg');
+        row('접수일시', k ? (k.date + ' ' + k.time) : '-');
+        card.appendChild(dl);
+
+        card.appendChild(makeThumbs(it, true));
+
+        var ctrl = el('div', 'app-card-controls');
+        ctrl.appendChild(statusSelect(it));
+        var memoWrap = memoLine(it);
+        card.appendChild(ctrl);
+        card.appendChild(memoWrap);
+
+        var actions = el('div', 'app-card-actions');
+        var pb = document.createElement('button');
+        pb.type = 'button'; pb.className = 'btn primary'; pb.textContent = '🖨️ 4쪽 양식 출력';
+        pb.addEventListener('click', function () { printItems([it]); });
+        var db = document.createElement('button');
+        db.type = 'button'; db.className = 'btn danger'; db.textContent = '🗑 삭제';
+        db.addEventListener('click', function () { onDelete(it); });
+        actions.appendChild(pb); actions.appendChild(db);
+        card.appendChild(actions);
+
+        cardsEl.appendChild(card);
+      });
+      emptyMsg.hidden = items.length > 0;
+    }
+
+    function renderTableCheckboxSync(id, checked) {
+      var rows = appsBody.querySelectorAll('tr');
+      var items = filterItems();
+      for (var i = 0; i < items.length && i < rows.length; i++) {
+        if (items[i].id === id) {
+          var cb = rows[i].querySelector('input[type=checkbox]');
+          if (cb) cb.checked = checked;
+          break;
+        }
+      }
+    }
+
+    function syncChkAll() {
+      var items = filterItems();
+      if (!chkAll) return;
+      if (items.length === 0) { chkAll.checked = false; chkAll.indeterminate = false; return; }
+      var n = items.filter(function (it) { return isSelected(it.id); }).length;
+      chkAll.checked = n === items.length;
+      chkAll.indeterminate = n > 0 && n < items.length;
+    }
+
+    chkAll.addEventListener('change', function () {
+      var items = filterItems();
+      if (chkAll.checked) items.forEach(function (it) { state.selected[it.id] = true; });
+      else items.forEach(function (it) { delete state.selected[it.id]; });
+      render();
+    });
+
+    searchInput.addEventListener('input', function () {
+      state.search = searchInput.value;
+      render();
+    });
+
+    function renderMeta() {
+      rhMeta.textContent = '기준일: ' + dateKstLabel(state.loadedAt) + ' ' + hhmm(state.loadedAt) + ' (KST) · ' + countsLine();
+    }
+
+    function render() {
+      renderSummary();
+      renderTable();
+      renderCards();
+      renderMeta();
+    }
+
+    // ── 상태 변경 / 메모 / 삭제 ──────────────────────────────────────────
+    function onStatusChange(it, newStatus) {
+      var prev = statusOf(it);
+      if (newStatus === prev) return;
+      if (state.busy) { render(); return; }
+      state.busy = true;
+      rpc('update_vehicle_tuning_status', { pin: state.pin, app_id: it.id, new_status: newStatus })
+        .then(function (row) {
+          state.busy = false;
+          it.status = (row && row.status) || newStatus;
+          render();
+          toast((textOf(it.company_name) || '신청') + ' 상태를 「' + it.status + '」' + josaRo(it.status) + ' 바꿨습니다.');
+        })
+        .catch(function (err) {
+          state.busy = false;
+          render();
+          if (!handleAuthErr(err)) toast('상태 변경에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+        });
+    }
+
+    function onEditMemo(it) {
+      if (state.busy) return;
+      var cur = textOf(it.memo);
+      var next = window.prompt('메모를 입력하세요. (비워 두고 확인하면 메모가 지워집니다)', cur);
+      if (next === null) return;
+      next = String(next).trim();
+      if (next === cur) return;
+      state.busy = true;
+      rpc('update_vehicle_tuning_status', { pin: state.pin, app_id: it.id, new_status: statusOf(it), new_memo: next })
+        .then(function (row) {
+          state.busy = false;
+          it.memo = (row && typeof row.memo === 'string') ? row.memo : next;
+          render();
+          toast('메모를 저장했습니다.');
+        })
+        .catch(function (err) {
+          state.busy = false;
+          if (!handleAuthErr(err)) toast('메모 저장에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+        });
+    }
+
+    function objectNameFromUrl(url) {
+      var u = textOf(url);
+      var marker = '/' + BUCKET + '/';
+      var idx = u.indexOf(marker);
+      if (idx === -1) return '';
+      var name = u.slice(idx + marker.length).split('?')[0];
+      try { name = decodeURIComponent(name); } catch (e) {}
+      return name;
+    }
+
+    function deleteObject(name) {
+      if (!name) return Promise.resolve(true);
+      return fetch(SUPABASE_URL + '/storage/v1/object/' + BUCKET, {
+        method: 'DELETE',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ prefixes: [name] })
+      }).then(function (res) {
+        return res.text().then(function (t) {
+          var data = null;
+          try { data = JSON.parse(t); } catch (e) {}
+          return res.ok && Array.isArray(data) && data.length > 0;
+        });
+      }, function () { return false; });
+    }
+
+    function onDelete(it) {
+      if (state.busy) return;
+      var nm = textOf(it.company_name) || '업체명 없음';
+      var urls = PHOTO_FIELDS.map(function (pf) { return textOf(it[pf.url]); }).filter(Boolean);
+      var ok = window.confirm('「' + nm + '」 신청서를 삭제할까요?\n\n삭제하면 되돌릴 수 없으며, 첨부된 사진 ' + urls.length + '장도 함께 삭제됩니다.');
+      if (!ok) return;
+      state.busy = true;
+      rpc('delete_vehicle_tuning_application', { pin: state.pin, app_id: it.id })
+        .then(function (res) {
+          state.busy = false;
+          if (res === false) {
+            toast('이미 삭제된 신청서입니다. 목록을 새로고침합니다.');
+            loadList(false);
+            return;
+          }
+          delete state.selected[it.id];
+          state.items = state.items.filter(function (x) { return x.id !== it.id; });
+          render();
+          if (!urls.length) {
+            toast('「' + nm + '」 신청서를 삭제했습니다.');
+            return;
+          }
+          var names = urls.map(objectNameFromUrl).filter(Boolean);
+          Promise.all(names.map(deleteObject)).then(function (results) {
+            var okN = results.filter(Boolean).length;
+            if (okN === names.length) toast('「' + nm + '」 신청서와 첨부 사진 ' + names.length + '장을 삭제했습니다.');
+            else if (okN === 0) toast('「' + nm + '」 신청서는 삭제했습니다. 첨부 사진은 Storage에서 직접 지워 주세요.');
+            else toast('「' + nm + '」 신청서 삭제 완료 · 사진 ' + okN + '/' + names.length + '장 삭제됨');
+          });
+        })
+        .catch(function (err) {
+          state.busy = false;
+          if (!handleAuthErr(err)) toast('삭제에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+        });
+    }
+
+    // ── 카톡 요약 복사 ───────────────────────────────────────────────────
+    function buildReportText() {
+      var lines = [];
+      lines.push('충청남도옥외광고협회 서산시지부');
+      lines.push('자동차 구조변경 신청서(회원용) 접수 현황 (' + dateKstLabel(state.loadedAt) + ' 기준)');
+      lines.push(countsLine());
+      lines.push('');
+      if (!state.items.length) {
+        lines.push('현재 접수된 신청서가 없습니다.');
+        return lines.join('\n');
+      }
+      state.items.forEach(function (it, i) {
+        var k = kst(it.created_at);
+        var d = dimsText(it);
+        var pn = PHOTO_FIELDS.filter(function (pf) { return textOf(it[pf.url]); }).length;
+        lines.push((i + 1) + '. ' + (textOf(it.company_name) || '(업체명 없음)') + ' — 대표자 ' + (textOf(it.owner_name) || '-') + ' (' + statusOf(it) + ')');
+        lines.push('  · 연락처 ' + (textOf(it.phone) || '-') + ' · 사업자등록번호 ' + (textOf(it.biz_no) || '-'));
+        lines.push('  · 앞쪽 보조틀 ' + d.front + ' / 뒤쪽 보조틀 ' + d.rear + ' / 수납함 ' + d.box);
+        lines.push('  · 중량 ' + (textOf(it.vehicle_weight) || '-') + ' kg · 첨부 ' + pn + '/5');
+        lines.push('  · 접수 ' + (k ? k.date + ' ' + k.time : '-') + (textOf(it.memo) ? ' · 메모 ' + textOf(it.memo).replace(/\s+/g, ' ') : ''));
+        lines.push('');
+      });
+      return lines.join('\n').replace(/\n+$/, '');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus(); ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) resolve(); else reject(new Error('copy failed'));
+        } catch (e) { reject(e); }
+      });
+    }
+
+    $('btnCopy').addEventListener('click', function () {
+      var text = buildReportText();
+      copyText(text).then(function () {
+        toast('요약 문구를 복사했습니다. 카톡에 붙여넣어 보내세요.');
+      }, function () {
+        toast('복사에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+      });
+    });
+
+    // ── 4쪽 공식 양식 인쇄 ──────────────────────────────────────────────
+    function v(x) { return esc(textOf(x)); }
+
+    function buildPage1(it) {
+      var k = kstParts(it.created_at);
+      var dateStr = k ? (k.y + '년 ' + k.m + '월 ' + k.d + '일') : '';
+      var d = dimsText(it);
+      function imgBox(url) {
+        url = textOf(url);
+        if (!url) return '';
+        return '<img src="' + esc(url) + '" alt="">';
+      }
+      return '' +
+        '<section class="pg pg1">' +
+          '<div class="p1-title">자동차 구조변경 신청서(회원용)</div>' +
+          '<table class="p1-table">' +
+            '<colgroup><col style="width:33mm"><col style="width:66mm"><col style="width:25mm"><col style="width:66mm"></colgroup>' +
+            '<tbody>' +
+              '<tr><th>소속(지역지부)</th><td colspan="3" class="p1-branch">충청남도옥외광고협회 <span class="p1-fill">' + v(it.branch || '서산시') + '</span> 지부</td></tr>' +
+              '<tr><th>업 체 명</th><td>' + v(it.company_name) + '</td><th>대 표 자</th><td>' + v(it.owner_name) + '</td></tr>' +
+              '<tr><th>사업자등록번호</th><td>' + v(it.biz_no) + '</td><th>전화번호</th><td>' + v(it.phone) + '</td></tr>' +
+              '<tr><th>주 소</th><td colspan="3">' + v(it.address) + '</td></tr>' +
+              '<tr><th>이 메 일</th><td colspan="3">' + v(it.email) + '</td></tr>' +
+              '<tr><td colspan="4" class="p1-sign">' +
+                '<div class="sign-row">' + esc(dateStr) + '</div>' +
+                '<div class="sign-row">신청자 : ' + v(it.owner_name) + '&nbsp;&nbsp;&nbsp;&nbsp;(인)</div>' +
+              '</td></tr>' +
+            '</tbody>' +
+          '</table>' +
+          '<div class="pg-h">첨부1 – 차량사진 2장(보조틀이 잘 보이도록 차량 후면과 측면을 각각 1장씩 촬영해 주세요)</div>' +
+          '<table class="p1-photos">' +
+            '<tbody>' +
+              '<tr>' +
+                '<td class="imgcell">' + imgBox(it.rear_photo_url) + '</td>' +
+                '<td class="imgcell">' + imgBox(it.side_photo_url) + '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td class="cap">후면사진</td>' +
+                '<td class="cap">측면사진</td>' +
+              '</tr>' +
+            '</tbody>' +
+          '</table>' +
+          '<div class="pg-h">첨부2 – 보조틀 수납함 치수 재기</div>' +
+          '<table class="p1-dims">' +
+            '<colgroup><col style="width:92mm"><col style="width:30mm"><col></colgroup>' +
+            '<tbody>' +
+              '<tr>' +
+                '<td class="diag" rowspan="3"><img src="./assets/diagram-measure.jpg" alt="보조틀 및 수납함 실측 방법 도면"></td>' +
+                '<td class="dl">앞쪽 보조틀<br>너비 X 높이</td>' +
+                '<td class="dv">' + esc(d.front) + '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td class="dl">뒤쪽 보조틀<br>너비 X 높이</td>' +
+                '<td class="dv">' + esc(d.rear) + '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td class="dl">수납함<br>길이 X 너비 X 높이</td>' +
+                '<td class="dv">' + esc(d.box) + '</td>' +
+              '</tr>' +
+            '</tbody>' +
+          '</table>' +
+          '<div class="pg-foot">- 1 -</div>' +
+        '</section>';
+    }
+
+    function buildPage2(it) {
+      var w = textOf(it.vehicle_weight);
+      var wTxt = w ? (esc(w) + ' kg') : '';
+      return '' +
+        '<section class="pg pg2">' +
+          '<div class="pg-h">첨부3 – 차량 중량 계근(고물상 또는 공인계량소에서 차량 무게를 재고, 계근 결과 기재)</div>' +
+          '<div class="p2-box">' +
+            '<div class="p2-head">' +
+              '<div class="p2-weight">중량:<span class="val">' + wTxt + '</span></div>' +
+              '<div class="p2-note">차량중량만 표기도 가능 (검사를 받으신 회원은 검사지에 앞축, 뒷축 합산무게 기재 가능)</div>' +
+            '</div>' +
+            '<div class="p2-body">' + (textOf(it.weight_cert_url) ? '<img src="' + esc(it.weight_cert_url) + '" alt="">' : '') + '</div>' +
+          '</div>' +
+          '<div class="pg-foot">- 2 -</div>' +
+        '</section>';
+    }
+
+    function buildPage3(it) {
+      return '' +
+        '<section class="pg pg3">' +
+          '<div class="pg-h">첨부4 – 자동차등록증(앞면 전체가 보이도록 스캔해주세요)</div>' +
+          '<div class="p34-box">' + (textOf(it.car_reg_url) ? '<img src="' + esc(it.car_reg_url) + '" alt="">' : '') + '</div>' +
+          '<div class="pg-foot">- 3 -</div>' +
+        '</section>';
+    }
+
+    function buildPage4(it) {
+      return '' +
+        '<section class="pg pg4">' +
+          '<div class="pg-h center">첨부5 – 사업자등록증 (전체가 보이도록 스캔해주세요, &nbsp;<span class="u">법인사업자는 사업자등록증 공란에 사용인감을 날인후 스캔해주세요</span>)</div>' +
+          '<div class="p34-box">' + (textOf(it.biz_reg_url) ? '<img src="' + esc(it.biz_reg_url) + '" alt="">' : '') + '</div>' +
+          '<div class="pg-foot">- 4 -</div>' +
+        '</section>';
+    }
+
+    function buildPrintRoot(items) {
+      var html = '';
+      items.forEach(function (it) {
+        html += buildPage1(it) + buildPage2(it) + buildPage3(it) + buildPage4(it);
+      });
+      printRoot.innerHTML = html;
+    }
+
+    function waitForPrintImages(root) {
+      var imgs = Array.prototype.slice.call(root.querySelectorAll('img'));
+      return Promise.all(imgs.map(function (im) {
+        return new Promise(function (resolve) {
+          var done = false;
+          function fin() { if (!done) { done = true; resolve(); } }
+          if (im.complete && im.naturalWidth > 0) { fin(); return; }
+          im.addEventListener('load', fin);
+          im.addEventListener('error', fin);
+          setTimeout(fin, 7000);
+        });
+      }));
+    }
+
+    function printItems(items) {
+      if (!items || !items.length) { toast('인쇄할 신청서가 없습니다.'); return; }
+      buildPrintRoot(items);
+      waitForPrintImages(printRoot).then(function () {
+        setTimeout(function () {
+          try { window.print(); } catch (e) { toast('인쇄 창을 열지 못했습니다.'); }
+        }, 120);
+      });
+    }
+
+    btnPrintSelected.addEventListener('click', function () {
+      var items = selectedItems();
+      if (!items.length) { toast('표 왼쪽 체크박스로 인쇄할 신청서를 먼저 선택해 주세요.'); return; }
+      printItems(items);
+    });
+    $('btnPrintAll').addEventListener('click', function () {
+      if (!state.items.length) { toast('인쇄할 신청서가 없습니다.'); return; }
+      printItems(state.items);
+    });
+
+    // ── 사진 확대 모달 ───────────────────────────────────────────────────
+    function openPhoto(url, caption) {
+      modalImg.src = url;
+      modalCap.textContent = caption || '';
+      modal.hidden = false;
+    }
+    function closePhoto() {
+      modal.hidden = true;
+      modalImg.removeAttribute('src');
+      modalCap.textContent = '';
+    }
+    $('modalClose').addEventListener('click', closePhoto);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closePhoto(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closePhoto(); });
+
+    // ── 기타 버튼 ────────────────────────────────────────────────────────
+    $('btnRefresh').addEventListener('click', function () { loadList(true); });
+    $('btnLogout').addEventListener('click', function () {
+      clearStoredPin();
+      showAuth('로그아웃되었습니다.', false);
+    });
+
+    // ── 시작 ─────────────────────────────────────────────────────────────
+    (function init() {
+      var saved = readStoredPin();
+      if (!saved) { showAuth('', false); return; }
+      state.pin = saved;
+      rpc('get_vehicle_tuning_applications', { pin: saved })
+        .then(function (rows) {
+          state.items = Array.isArray(rows) ? rows : [];
+          state.loadedAt = new Date();
+          enterAdmin();
+          render();
+        })
+        .catch(function (err) {
+          clearStoredPin();
+          showAuth(isUnauthorized(err) ? '저장된 PIN 인증이 만료되었습니다. PIN을 다시 입력해 주세요.' : '', !!isUnauthorized(err));
+        });
+    })();
+  })();
+</script>
+</body>
+</html>

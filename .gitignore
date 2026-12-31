@@ -1,0 +1,8 @@
+_work/
+shots/
+*.sql
+test_local.py
+verify_live.py
+__pycache__/
+*.pdf
+*.json
