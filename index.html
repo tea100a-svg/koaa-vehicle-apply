@@ -327,12 +327,12 @@
 
       <div class="field" data-field="branch">
         <label for="branch">소속 (지역지부)</label>
-        <input type="text" id="branch" name="branch" value="서산시" placeholder="예: 서산시" autocomplete="off">
+        <input type="text" id="branch" name="branch" value="서산시지부" placeholder="예: 서산시지부" autocomplete="off">
       </div>
       <div class="grid2">
         <div class="field" data-field="company_name">
           <label for="company_name">업체명 <span class="req">필수</span></label>
-          <input type="text" id="company_name" name="company_name" placeholder="예: 서산광고기획" autocomplete="organization">
+          <input type="text" id="company_name" name="company_name" placeholder="예: 충남옥외광고협회" autocomplete="organization">
           <div class="err-msg"></div>
         </div>
         <div class="field" data-field="owner_name">
@@ -672,6 +672,14 @@
     function $(sel) { return document.querySelector(sel); }
     function $all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
 
+    // 소속 지부 표기: '서산시'든 '서산시지부'든 항상 '충청남도옥외광고협회 서산시지부' 한 번만 나오게
+    function formatBranchLabel(b) {
+      b = String(b == null ? '' : b).trim().replace(/^\(사\)\s*/, '').replace(/^충청남도옥외광고협회\s*/, '').replace(/^충남옥외광고협회\s*/, '').trim();
+      if (!b) b = '서산시지부';
+      if (!/지부$/.test(b)) b = b + '지부';
+      return '충청남도옥외광고협회 ' + b;
+    }
+
     var introCard = $('#introCard');
     var guideAcc = $('#guideAcc');
     var form = $('#applyForm');
@@ -950,7 +958,7 @@
       var errors = {};
       var values = {};
 
-      values.branch = branchInput.value.trim() || '서산시';
+      values.branch = branchInput.value.trim() || '서산시지부';
 
       var company = companyInput.value.trim();
       if (!company) errors.company_name = '업체명을 입력해 주세요.';
@@ -1136,7 +1144,7 @@
 
     function showDone(payload) {
       doneSummary.innerHTML = '';
-      addRow('소속 지부', '충청남도옥외광고협회 ' + payload.branch + ' 지부');
+      addRow('소속 지부', formatBranchLabel(payload.branch));
       addRow('업체명', payload.company_name);
       addRow('대표자', payload.owner_name);
       addRow('사업자등록번호', payload.biz_no || '미입력');
@@ -1167,7 +1175,7 @@
 
     resetBtn.addEventListener('click', function () {
       form.reset();
-      branchInput.value = '서산시';
+      branchInput.value = '서산시지부';
       PHOTO_KEYS.forEach(function (k) {
         var cur = photos[k];
         if (cur && cur.previewUrl) URL.revokeObjectURL(cur.previewUrl);

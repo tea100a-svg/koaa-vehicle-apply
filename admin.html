@@ -367,6 +367,13 @@
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     function textOf(v) { return v == null ? '' : String(v).trim(); }
     function statusOf(it) { return textOf(it.status) || '접수대기'; }
+    // 소속 지부 표기: '서산시'든 '서산시지부'든 항상 '서산시지부' 하나로 (지부 중복 금지)
+    function branchName(b) {
+      b = textOf(b).replace(/^\(사\)\s*/, '').replace(/^충청남도옥외광고협회\s*/, '').replace(/^충남옥외광고협회\s*/, '').trim();
+      if (!b) b = '서산시지부';
+      if (!/지부$/.test(b)) b = b + '지부';
+      return b;
+    }
     function esc(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
         return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
@@ -722,7 +729,7 @@
         wDiv.appendChild(wb);
         wDiv.appendChild(document.createTextNode(' ' + (textOf(it.vehicle_weight) || '-') + ' kg'));
         tdDims.appendChild(wDiv);
-        tdDims.appendChild(el('div', 'line-sub', '지부 ' + (textOf(it.branch) || '-')));
+        tdDims.appendChild(el('div', 'line-sub', '소속 ' + branchName(it.branch)));
         tr.appendChild(tdDims);
 
         var tdDate = el('td');
@@ -1046,7 +1053,7 @@
           '<table class="p1-table">' +
             '<colgroup><col style="width:33mm"><col style="width:66mm"><col style="width:25mm"><col style="width:66mm"></colgroup>' +
             '<tbody>' +
-              '<tr><th>소속(지역지부)</th><td colspan="3" class="p1-branch">충청남도옥외광고협회 <span class="p1-fill">' + v(it.branch || '서산시') + '</span> 지부</td></tr>' +
+              '<tr><th>소속(지역지부)</th><td colspan="3" class="p1-branch">충청남도옥외광고협회 <span class="p1-fill">' + v(branchName(it.branch)) + '</span></td></tr>' +
               '<tr><th>업 체 명</th><td>' + v(it.company_name) + '</td><th>대 표 자</th><td>' + v(it.owner_name) + '</td></tr>' +
               '<tr><th>사업자등록번호</th><td>' + v(it.biz_no) + '</td><th>전화번호</th><td>' + v(it.phone) + '</td></tr>' +
               '<tr><th>주 소</th><td colspan="3">' + v(it.address) + '</td></tr>' +
